@@ -10,6 +10,12 @@ function App() {
   const [debug, setDebug] = useState("");
   const debugRef = useRef(null);
 
+  const [configRequest, setConfigRequest] = useState({
+    url: "https://jsonplaceholder.typicode.com/todos/1",
+    method: "GET",
+    responseType: "json",
+  });
+
   useEffect(() => {
     if (!eventBus) return;
 
@@ -58,21 +64,66 @@ function App() {
         Emit event to native
       </button>
 
-      <button
-        onClick={async () => {
-          const response = await eventBus.emit("http_request", {
-            url: "https://jsonplaceholder.typicode.com/todos/1",
-            method: "GET",
-            responseType: "json",
-          });
+      <div>
+        <h3>Configuración HTTP Request</h3>
+        <div style={{ marginBottom: "10px" }}>
+          <input
+            type="text"
+            placeholder="URL"
+            value={configRequest.url}
+            onChange={(e) =>
+              setConfigRequest((prev) => ({ ...prev, url: e.target.value }))
+            }
+            style={{ marginRight: "10px", padding: "5px", width: "300px" }}
+          />
+        </div>
+        <div style={{ marginBottom: "10px" }}>
+          <select
+            value={configRequest.method}
+            onChange={(e) =>
+              setConfigRequest((prev) => ({ ...prev, method: e.target.value }))
+            }
+            style={{ marginRight: "10px", padding: "5px" }}
+          >
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="DELETE">DELETE</option>
+            <option value="PATCH">PATCH</option>
+          </select>
+          <select
+            value={configRequest.responseType}
+            onChange={(e) =>
+              setConfigRequest((prev) => ({
+                ...prev,
+                responseType: e.target.value,
+              }))
+            }
+            style={{ padding: "5px" }}
+          >
+            <option value="json">JSON</option>
+            <option value="text">Text</option>
+            <option value="blob">Blob</option>
+            <option value="arraybuffer">ArrayBuffer</option>
+          </select>
+        </div>
+        <button
+          onClick={async () => {
+            const response = await eventBus.emit("http_request", {
+              url: configRequest.url,
+              method: configRequest.method,
+              responseType: configRequest.responseType,
+            });
 
-          setDebug(
-            (prev) => prev + "\n" + `HTTP Response: ${JSON.stringify(response)}`
-          );
-        }}
-      >
-        Enviar request HTTP
-      </button>
+            setDebug(
+              (prev) =>
+                prev + "\n" + `HTTP Response: ${JSON.stringify(response)}`
+            );
+          }}
+        >
+          Enviar request HTTP
+        </button>
+      </div>
 
       <div className={styles.debugWindow}>
         <div className={styles.debugHeader}>
