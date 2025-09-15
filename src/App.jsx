@@ -60,7 +60,7 @@ function App() {
 
       <button
         onClick={async () => {
-          const response = eventBus.emit("http_request", {
+          const response = await eventBus.emit("http_request", {
             url: "https://jsonplaceholder.typicode.com/todos/1",
             method: "GET",
             responseType: "json",
