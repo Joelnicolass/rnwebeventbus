@@ -39,6 +39,15 @@ function App() {
       <span>{msg}</span>
       <button
         onClick={() => {
+          /* 
+             url: string;
+              headers?: Record<string, string>;
+              timeout?: number;
+              method?: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+              body?: any;
+              responseType?: 'json' | 'text' | 'blob' | 'arraybuffer';
+          */
+
           eventBus.emit("web", {
             data: "Hello from web",
           });
@@ -47,6 +56,22 @@ function App() {
         }}
       >
         Emit event to native
+      </button>
+
+      <button
+        onClick={async () => {
+          const response = eventBus.emit("http_request", {
+            url: "https://jsonplaceholder.typicode.com/todos/1",
+            method: "GET",
+            responseType: "json",
+          });
+
+          setDebug(
+            (prev) => prev + "\n" + `HTTP Response: ${JSON.stringify(response)}`
+          );
+        }}
+      >
+        Enviar request HTTP
       </button>
 
       <div className={styles.debugWindow}>
