@@ -1,0 +1,45 @@
+.debugWindow {
+  margin-top: 20px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  background-color: #1e1e1e;
+  color: #00ff00;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.debugHeader {
+  padding: 8px 12px;
+  background-color: #333;
+  border-bottom: 1px solid #555;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.debugTitle {
+  font-weight: bold;
+  color: #fff;
+}
+
+.debugClearBtn {
+  background-color: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.debugClearBtn:hover {
+  background-color: #ff6666;
+}
+
+.debugContent {
+  height: 200px;
+  overflow: auto;
+  padding: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
